@@ -748,11 +748,15 @@ button {
 /* Skills Grid */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.35rem;
 }
 
-.skill-card-wide {
+.skill-card-half {
+  grid-column: span 3;
+}
+
+.skill-card-third {
   grid-column: span 2;
 }
 
@@ -929,8 +933,32 @@ button {
   gap: 1.15rem;
 }
 
+.company-card {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.company-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
 .company-card.is-hidden {
   display: none;
+}
+
+.company-card-featured {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--teal-soft) 100%);
+  border-color: #b8ded9;
+}
+
+.company-card-featured h4 {
+  margin-bottom: 0;
 }
 
 .region-badge {
@@ -1007,12 +1035,20 @@ button {
   }
 
   .projects-grid,
-  .skills-grid,
   .companies-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .skill-card-wide {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-card-half,
+  .skill-card-third {
+    grid-column: span 1;
+  }
+
+  .skill-card-last {
     grid-column: span 2;
   }
 
@@ -1021,7 +1057,7 @@ button {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .nav-toggle {
     display: flex;
   }
@@ -1049,7 +1085,9 @@ button {
     margin-left: 0;
     margin-top: 0.4rem;
   }
+}
 
+@media (max-width: 768px) {
   .about-grid,
   .dual-column,
   .projects-grid,
@@ -1059,8 +1097,18 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .skill-card-wide {
+  .skill-card-half,
+  .skill-card-third,
+  .skill-card-last {
     grid-column: span 1;
+  }
+
+  .company-card-featured {
+    display: block;
+  }
+
+  .company-card-featured h4 {
+    margin-bottom: 0.5rem;
   }
 }
 
