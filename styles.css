@@ -46,6 +46,7 @@ body {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -292,7 +293,7 @@ button {
 
 /* Hero Section */
 .hero {
-  padding: 4.25rem 0 4.75rem;
+  padding: 3.5rem 0 4.25rem;
   overflow: hidden;
 }
 
@@ -432,7 +433,7 @@ button {
 .portrait-frame {
   position: relative;
   width: 100%;
-  max-width: 380px;
+  max-width: 360px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -465,9 +466,10 @@ button {
 
 .portrait-img {
   width: 100%;
-  aspect-ratio: 4 / 4.6;
+  height: auto;
+  aspect-ratio: 985 / 1024;
   object-fit: cover;
-  object-position: top center;
+  object-position: center top;
   border-radius: 12px;
   background: #d5d9de;
 }
